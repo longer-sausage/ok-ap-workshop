@@ -1,0 +1,41 @@
+{
+  "name": "ok-ap-workshop",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "demo": "npm run build && node tests/demo.mjs",
+    "build": "vue-tsc --noEmit -p web/tsconfig.json && vite build web",
+    "check": "tsc --noEmit",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "migrate:local": "wrangler d1 migrations apply DB --local",
+    "migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "migrate:r2": "node scripts/migrate-r2.mjs",
+    "deploy": "npm run check && npm test && npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "aws4fetch": "^1.0.20",
+    "diff": "^8.0.0",
+    "fflate": "^0.8.2",
+    "hono": "^4.13.0",
+    "jose": "^6.1.0",
+    "lucide-vue-next": "^0.577.0",
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "latest",
+    "@types/node": "^24",
+    "@vitejs/plugin-vue": "latest",
+    "esbuild": "latest",
+    "miniflare": "^5.20261201.0-beta",
+    "prettier": "^3.10.2",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.1",
+    "vue-tsc": "latest",
+    "wrangler": "^4.171.0"
+  }
+}

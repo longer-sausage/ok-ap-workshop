@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ok-ap-workshop",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"],
+  },
+  "vars": {
+    "B2_ENDPOINT": "s3.us-west-004.backblazeb2.com",
+    "B2_BUCKET": "ok-ap-workshop",
+    "ADMIN_GITHUB_IDS": "60384858",
+    "GITHUB_CLIENT_ID": "Ov23liS5dRXRLstxReHy",
+    "APP_ORIGIN": "https://ok-ap-workshop.longersausage.com",
+  },
+  "routes": [
+    { "pattern": "ok-ap-workshop.longersausage.com/*", "zone_name": "longersausage.com" },
+    { "pattern": "ok-ap-workshop-origin.longersausage.com/*", "zone_name": "longersausage.com" },
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ok-ap-workshop",
+      "database_id": "03a36146-e2f9-47bd-b22c-4d89fcfe6b0e",
+    },
+  ],
+}

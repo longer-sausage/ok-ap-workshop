@@ -1,0 +1,5 @@
+**
+!reviewer/
+!reviewer/*.py
+!tests/
+!tests/test_reviewer.py

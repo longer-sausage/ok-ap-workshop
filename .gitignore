@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+!.dev.vars.example
+web/dist/
+coverage/
+*.log
+*.tsbuildinfo
+.local/
+__pycache__/
+*.pyc

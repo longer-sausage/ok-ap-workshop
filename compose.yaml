@@ -1,0 +1,36 @@
+name: ok-ap-workshop
+services:
+  reviewer:
+    image: ok-ap-workshop-reviewer:local
+    build:
+      context: .
+      additional_contexts:
+        desktop: ${DESKTOP_ROOT:-../OK-AzurPromilia}
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 1g
+    tmpfs:
+      - /tmp:size=256m,mode=1777,noexec,nosuid,nodev
+    volumes:
+      - credentials:/run/reviewer:ro
+    environment:
+      REVIEW_CONFIG: /run/reviewer/config.json
+      REVIEW_HEARTBEAT: /tmp/last-poll
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,time; assert time.time()-os.stat('/tmp/last-poll').st_mtime < 600"]
+      interval: 30s
+      timeout: 5s
+      retries: 2
+      start_period: 40s
+    logging:
+      options:
+        max-size: 5m
+        max-file: "3"
+volumes:
+  credentials:
+    external: true
+    name: ok-ap-workshop-reviewer-credentials
