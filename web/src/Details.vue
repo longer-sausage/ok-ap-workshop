@@ -234,7 +234,7 @@ async function moderate(decision: Decision) {
           <button v-for="n in 5" :key="n" class="plain" :aria-label="n + ' 星'" :disabled="busy" @mouseenter="ratings=n" @click="interact('rating',{rating:n})"><Star :class="{ gold:n <= (ratings || work.my_rating) }"/></button>
         </div><button class="text subtle" v-if="user" @click="report"><Flag/>举报</button></div>
       </div>
-      <p class="alert"><TriangleAlert/>作品包含可执行的 Python 代码。请检查源码并确认来源可信，再在 OK-AP 客户端导入 ZIP 或搜索分享码安装。</p>
+      <p class="alert"><TriangleAlert/>作品包含可执行的 Python 代码。可在 OK-AP 客户端搜索分享码，点击「安装」，也可直接导入下载的 ZIP。</p>
       <nav class="tabs" aria-label="作品详情">
         <RouterLink v-for="(title,key) in tabs" v-show="key !== 'comments' || publicWork" :key="key" :to="{ query: { ...route.query, tab:key } }" :class="{ active:tab === key }">{{ title }}</RouterLink>
       </nav>
