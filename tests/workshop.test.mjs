@@ -113,7 +113,7 @@ test('all package types require meta.py, routes require consecutive V3 segments'
   await json(send('/works', author, pack('combat', undefined, { 'meta.py': ' ' })), 422)
 })
 test('moderated versions, signatures, discovery, social actions, audit, updates and revocation', async () => {
-  const bytes = pack()
+  const bytes = pack('combat', '1.0.0', { 'audio/cue.npz': Uint8Array.of(0, 19, 128, 255) })
   const v = await json(send('/works', author, bytes), 201)
   const work = '/works/' + v.work_id
   const file = '/versions/' + v.id + '/file'
