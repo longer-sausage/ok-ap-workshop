@@ -147,7 +147,7 @@ async function submit(local: boolean) {
       <details>
         <summary>作品包需要哪些文件？</summary>
         <p>将 manifest.json（工坊信息）和 meta.py（调度器）放在 ZIP 根目录。单段路线需 V3 route.json 和根目录从 0001.jsonl 开始连续编号的路段；多子路线在 route.json 的 subroutes 中声明各子路线，并在 subroutes/&lt;id&gt;/ 下放置连续编号的 .jsonl 路段。巡游需提供单起点或含 subroutes 的 patrol.json。</p>
-        <p>支持 Python、JSON、JSONL、Markdown、TXT、PNG 和 WebP，最多 1,000 个文件，解压后不超过 96 MiB。请移除缓存、私人数据和无权分享的内容。</p>
+        <p>支持 Python、JSON、JSONL、Markdown、TXT、PNG、WebP 和 NPZ，最多 1,000 个文件，解压后不超过 96 MiB。请移除缓存、私人数据和无权分享的内容。</p>
         <p>最小 manifest.json 示例</p>
         <code class="example">{"schema_version":1,"api_version":1,"type":"combat","name":"我的战斗方案","version":"1.0.0"}</code>
         <p>路线的 type 请填 route。网页只更新工坊信息和封面，不修改 meta.py。</p>

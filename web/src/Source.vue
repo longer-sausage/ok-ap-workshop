@@ -67,7 +67,8 @@ const paths = computed(() => {
 })
 const selected = computed(() => files.value?.[current.value])
 const base = computed(() => previous.value?.[current.value])
-const binary = computed(() => imageFile(current.value))
+const image = computed(() => imageFile(current.value))
+const fingerprint = computed(() => /\.npz$/i.test(current.value))
 const long = computed(() => Math.max(selected.value?.length ?? 0, base.value?.length ?? 0) > limit)
 const showOld = ref(false)
 const content = computed(() => (showOld.value ? base.value : selected.value) ?? base.value)
@@ -83,7 +84,7 @@ function segment(bytes: Uint8Array, index: number) {
   return bytes.subarray(boundary(index * chunk), boundary((index + 1) * chunk))
 }
 const changes = computed(() => {
-  if (!previous.value || binary.value || long.value) return null
+  if (!previous.value || image.value || fingerprint.value || long.value) return null
   const diff = diffLines(decode(base.value), decode(selected.value), { timeout: 400, maxEditLength: 8000 })
   return diff?.map(part => {
     const prefix = part.added ? '+ ' : part.removed ? '− ' : '  '
@@ -94,10 +95,10 @@ const changes = computed(() => {
 const text = computed(() => visible(decode(long.value && content.value ? segment(content.value, page.value) : content.value)))
 watch([current, compare, showOld], () => { page.value = 0 })
 watch([current,compare], () => { showOld.value = false })
-watch([selected, base, binary], (_, __, onCleanup) => {
+watch([selected, base, image], (_, __, onCleanup) => {
   const urls: typeof images.value = []
-  if (binary.value && base.value) urls.push({ url: imageUrl(current.value, base.value), title:'对比版本' })
-  if (binary.value && selected.value) urls.push({ url: imageUrl(current.value, selected.value), title:'当前版本' })
+  if (image.value && base.value) urls.push({ url: imageUrl(current.value, base.value), title:'对比版本' })
+  if (image.value && selected.value) urls.push({ url: imageUrl(current.value, selected.value), title:'当前版本' })
   images.value = urls
   onCleanup(() => urls.forEach(item => URL.revokeObjectURL(item.url)))
 }, { immediate: true })
@@ -129,7 +130,8 @@ watch([selected, base, binary], (_, __, onCleanup) => {
       </nav>
       <section class="source-body">
         <div class="split file-heading"><code>{{ visible(current) }}</code><span v-if="content">{{ size(content.length) }}</span></div>
-        <div v-if="binary" class="image-review"><figure v-for="image in images" :key="image.url"><figcaption>{{ image.title }}</figcaption><img :src="image.url" :alt="image.title"></figure></div>
+        <div v-if="image" class="image-review"><figure v-for="image in images" :key="image.url"><figcaption>{{ image.title }}</figcaption><img :src="image.url" :alt="image.title"></figure></div>
+        <p v-else-if="fingerprint && content" class="muted">音效频谱模板（NPZ）</p>
         <pre v-else-if="changes" class="source-text"><span v-for="(part,i) in changes" :key="i" :class="{ added: part.added, removed: part.removed }">{{ part.value }}</span></pre>
         <template v-else-if="content">
           <div class="actions file-heading" v-if="previous && base && selected">

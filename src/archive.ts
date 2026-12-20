@@ -86,7 +86,7 @@ function safeName(name: string) {
   ) {
     invalid('文件路径无效')
   }
-  if (!name.endsWith('/') && !/\.(py|json|jsonl|md|txt|png|webp)$/i.test(name))
+  if (!name.endsWith('/') && !/\.(py|json|jsonl|md|txt|png|webp|npz)$/i.test(name))
     invalid('不支持的文件 ' + name)
 }
 

@@ -8,7 +8,7 @@ const MiB = 1024 * 1024
 const decoder = new TextDecoder('utf-8', { fatal: true })
 const encoder = new TextEncoder()
 function checkPath(name: string) {
-  if (!/\.(py|json|jsonl|md|txt|png|webp)$/i.test(name) || name.length > 240 ||
+  if (!/\.(py|json|jsonl|md|txt|png|webp|npz)$/i.test(name) || name.length > 240 ||
     name.split('/').some(part => !part || part.startsWith('.') || /[. ]$/.test(part) ||
       /[\\:*?"<>|\x00-\x1f\x7f]/.test(part) || /^(con|aux|prn|nul|com\d|lpt\d)(\.|$)/i.test(part))) {
     throw new Error('不支持的文件路径 ' + name)
